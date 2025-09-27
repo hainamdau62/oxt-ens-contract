@@ -30,6 +30,11 @@ export const config = {
       rpcUrl: `https://mainnet.infura.io/v3/${process.env.INFURA_API_KEY}`,
       tags: ['legacy', 'use_root'],
     },
+    oorth: {
+      rpcUrl: 'https://rpc-data.oorthnexus.xyz',
+      chainId: 982025,
+      tags: ['use_root'],
+    },
   },
 } as const satisfies UserConfig
 

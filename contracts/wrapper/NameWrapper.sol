@@ -95,7 +95,7 @@ contract NameWrapper is
     /* ERC1155 Fuse */
 
     /// @notice Gets the owner of a name
-    /// @param id Label as a string of the .eth domain to wrap
+    /// @param id Label as a string of the .oorth domain to wrap
     /// @return owner The owner of the name
     function ownerOf(
         uint256 id
@@ -237,9 +237,9 @@ contract NameWrapper is
             !_isETH2LDInGracePeriod(fuses, expiry);
     }
 
-    /// @notice Wraps a .eth domain, creating a new token and sending the original ERC721 token to this contract
-    /// @dev Can be called by the owner of the name on the .eth registrar or an authorised caller on the registrar
-    /// @param label Label as a string of the .eth domain to wrap
+    /// @notice Wraps a .oorth domain, creating a new token and sending the original ERC721 token to this contract
+    /// @dev Can be called by the owner of the name on the .oorth registrar or an authorised caller on the registrar
+    /// @param label Label as a string of the .oorth domain to wrap
     /// @param wrappedOwner Owner of the name in this contract
     /// @param ownerControlledFuses Initial owner-controlled fuses to set
     /// @param resolver Resolver contract address
@@ -278,14 +278,14 @@ contract NameWrapper is
         );
     }
 
-    /// @dev Registers a new .eth second-level domain and wraps it.
+    /// @dev Registers a new .oorth second-level domain and wraps it.
     ///      Only callable by authorised controllers.
-    /// @param label The label to register (Eg, 'foo' for 'foo.eth').
+    /// @param label The label to register (Eg, 'foo' for 'foo.oorth').
     /// @param wrappedOwner The owner of the wrapped name.
     /// @param duration The duration, in seconds, to register the name for.
     /// @param resolver The resolver address to set on the ENS registry (optional).
     /// @param ownerControlledFuses Initial owner-controlled fuses to set
-    /// @return registrarExpiry The expiry date of the new name on the .eth registrar, in seconds since the Unix epoch.
+    /// @return registrarExpiry The expiry date of the new name on the .oorth registrar, in seconds since the Unix epoch.
     function registerAndWrapETH2LD(
         string calldata label,
         address wrappedOwner,

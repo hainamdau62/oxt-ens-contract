@@ -52,7 +52,7 @@ export default deployScript(
 
     const resolverEthOwner = await read(registry, {
       functionName: 'owner',
-      args: [namehash('resolver.eth')],
+      args: [namehash('resolver.oorth')],
     })
 
     if (resolverEthOwner === owner) {

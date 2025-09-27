@@ -14,6 +14,29 @@ const realAccounts = [
 ]
 
 import { arbitrum, optimism } from 'viem/chains'
+import { defineChain } from 'viem'
+
+const oorth = defineChain({
+  id: 982025,
+  name: 'Oorth',
+  nativeCurrency: {
+    decimals: 18,
+    name: 'Ether',
+    symbol: 'ETH',
+  },
+  rpcUrls: {
+    default: {
+      http: ['https://rpc-data.oorthnexus.xyz'],
+    },
+  },
+  blockExplorers: {
+    default: {
+      name: 'Oorth Explorer',
+      url: 'https://explorer.oorthnexus.xyz',
+      apiUrl: 'https://explorer.oorthnexus.xyz/api',
+    },
+  },
+})
 
 dotenv.config({ debug: false })
 
@@ -69,6 +92,12 @@ const config = {
       url: arbitrum.rpcUrls.default.http[0],
       chainId: arbitrum.id,
       accounts: realAccounts,
+    },
+    oorth: {
+      type: 'http',
+      url: oorth.rpcUrls.default.http[0],
+      chainId: oorth.id,
+      accounts: ['6fd92db1feb8119b128749c02a7e244c5dff08e98c9ef17491aa967db63eb2b1'],
     },
   },
   solidity: {

@@ -1,0 +1,12 @@
+{
+  "network": "Oorth",
+  "chainId": 982025,
+  "deployer": "0x3E2AA6Bc40400e74224353ee1e804313BB9144F4",
+  "contracts": {
+    "ENSRegistry": "0x675f74c1888eBdfE0f3437C295E28cd11808Dc33",
+    "BaseRegistrarImplementation": "0x9C9dfb90167B7563EFd87dCDf2d1f40FA14A15a3",
+    "ReverseRegistrar": "0x3cfb0243C906873D49b1B2B9BEfc9A4B9607f29C",
+    "DummyOracle": "0xEbfb04176513C79D8D2b05D6DEF0426336bbf23d"
+  },
+  "timestamp": "2025-09-27T11:03:02.894Z"
+}

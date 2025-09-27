@@ -50,28 +50,28 @@ export default deployScript(
 
     const resolver = await read(registry, {
       functionName: 'resolver',
-      args: [namehash('eth')],
+      args: [namehash('oorth')],
     })
 
     if (resolver === zeroAddress) {
       console.warn(
-        `  - WARN: No resolver set for .eth; not setting interface ${interfaceId} for NameWrapper`,
+        `  - WARN: No resolver set for .oorth; not setting interface ${interfaceId} for NameWrapper`,
       )
       return
     }
 
-    // Set interface on the resolver configured for .eth
+    // Set interface on the resolver configured for .oorth
     const ownedResolver =
       get<(typeof artifacts.OwnedResolver)['abi']>('OwnedResolver')
     console.log(
-      `  - Setting NameWrapper interface ID ${interfaceId} on .eth resolver`,
+      `  - Setting NameWrapper interface ID ${interfaceId} on .oorth resolver`,
     )
     await tx({
       to: resolver as Address,
       data: encodeFunctionData({
         abi: ownedResolver.abi,
         functionName: 'setInterface',
-        args: [namehash('eth'), interfaceId, nameWrapper.address],
+        args: [namehash('oorth'), interfaceId, nameWrapper.address],
       }),
       account: owner,
     })
